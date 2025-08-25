@@ -1,0 +1,377 @@
+<html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>七夕快乐，我的萱儿</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+QingKe+HuangYou&family=Long+Cang&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'ZCOOL QingKe HuangYou', 'Ma Shan Zheng', cursive, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 900px;
+            padding: 40px;
+            text-align: center;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 40px rgba(219, 10, 91, 0.6);
+            margin: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: glow 4s infinite alternate;
+        }
+        
+        @keyframes glow {
+            0% {
+                box-shadow: 0 0 20px rgba(219, 10, 91, 0.6);
+            }
+            100% {
+                box-shadow: 0 0 40px rgba(219, 10, 91, 0.8), 0 0 80px rgba(219, 10, 91, 0.4);
+            }
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            color: #ff4d94;
+            text-shadow: 0 0 15px rgba(255, 77, 148, 0.9);
+            letter-spacing: 3px;
+            font-weight: normal;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff4d94, transparent);
+        }
+        
+        .timer-container {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px 20px;
+            border-radius: 18px;
+            margin: 40px 0;
+            box-shadow: 0 0 25px rgba(219, 10, 91, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .timer-label {
+            font-size: 1.6rem;
+            color: #ffb3c8;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+        
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 110px;
+            padding: 15px;
+            background: rgba(255, 77, 148, 0.15);
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(255, 77, 148, 0.3);
+        }
+        
+        .time-value {
+            font-family: 'ZCOOL KuaiLe', cursive; /* 修改倒计时字体 */
+            font-size: 3.2rem;
+            font-weight: bold;
+            color: #ffd1dc;
+            text-shadow: 0 0 10px rgba(255, 209, 220, 0.8);
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+        
+        .time-label {
+            font-size: 1.3rem;
+            color: #ffb3c8;
+            letter-spacing: 1px;
+        }
+        
+        .message {
+            font-family: 'Long Cang', cursive;
+            font-size: 1.6rem;
+            line-height: 1.9;
+            margin: 40px 0;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 35px;
+            border-radius: 18px;
+            border-left: 5px solid #ff4d94;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .message::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 0%, rgba(255, 77, 148, 0.1) 100%);
+            pointer-events: none;
+        }
+        
+        .message p {
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 30px;
+            color: #ffb3c8;
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+        }
+        
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(45deg, #ff4d94, #ff9db9);
+            transform: rotate(45deg);
+            opacity: 0.8;
+            animation: fall 8s linear infinite;
+        }
+        
+        .heart:before, .heart:after {
+            content: '';
+            width: 24px;
+            height: 24px;
+            background: inherit;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .heart:before {
+            top: -12px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -12px;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(45deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(100vh) rotate(45deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+        
+        .footer {
+            margin-top: 35px;
+            font-size: 1.3rem;
+            color: #ffb3c8;
+            text-shadow: 0 0 5px rgba(255, 179, 200, 0.7);
+            letter-spacing: 1px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .timer {
+                gap: 10px;
+            }
+            
+            .time-unit {
+                min-width: 80px;
+                padding: 10px;
+            }
+            
+            .time-value {
+                font-size: 2.2rem;
+            }
+            
+            .time-label {
+                font-size: 1rem;
+            }
+            
+            .timer-label {
+                font-size: 1.3rem;
+            }
+            
+            .message {
+                font-size: 1.4rem;
+                padding: 25px;
+            }
+            
+            .signature {
+                font-size: 1.4rem;
+            }
+            
+            .footer {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <h1>❤️ 七夕快乐 ❤️</h1>
+        
+        <div class="timer-container">
+            <div class="timer-label">我们已经相爱了：</div>
+            <div class="timer">
+                <div class="time-unit">
+                    <span class="time-value" id="years">0</span>
+                    <span class="time-label">年</span>
+                </div>
+                <div class="time-unit">
+                    <span class="time-value" id="days">0</span>
+                    <span class="time-label">天</span>
+                </div>
+                <div class="time-unit">
+                    <span class="time-value" id="hours">0</span>
+                    <span class="time-label">小时</span>
+                </div>
+                <div class="time-unit">
+                    <span class="time-value" id="minutes">0</span>
+                    <span class="time-label">分钟</span>
+                </div>
+                <div class="time-unit">
+                    <span class="time-value" id="seconds">0</span>
+                    <span class="time-label">秒</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="message">
+            <p>致罗紫萱，</p>
+            <p>从2024年8月1日开始，我们的爱情故事写下了第一章，而我知道，这只是序幕。虽然我们现在相距千里，但我的心每时每刻都与你紧紧相连。</p>
+            <p>每一天醒来，第一个想到的是你；每一个夜晚入睡，最后一个思念的也是你。距离虽然让我们无法相拥，但它让我们的心更接近，让我们的爱更加坚定。</p>
+            <p>这是我们异地的第一个七夕，借此机会我想对你说：无论我们相隔多远，我的爱只会与日俱增。期待在不久的将来，我们能结束这段异地，在每个清晨和日落都能相伴左右。</p>
+            <p>我爱你，不只是今天，而是生命中的每一天。</p>
+            <p class="signature">永远爱你的王尚泽<br>2025.8.29 七夕</p>
+        </div>
+        
+        <div class="footer">
+            <p>距离无法阻挡真爱，我们的心永远在一起</p>
+        </div>
+    </div>
+
+    <script>
+        // 创建飘落的爱心
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartCount = 65;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // 随机位置、大小和动画延迟
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                const size = Math.random() * 20 + 15;
+                heart.style.width = heart.style.height = size + 'px';
+                
+                // 随机颜色
+                const colors = [
+                    'rgba(255, 77, 148, 0.8)',
+                    'rgba(255, 107, 157, 0.8)',
+                    'rgba(255, 179, 200, 0.8)',
+                    'rgba(255, 105, 180, 0.7)',
+                    'rgba(255, 182, 193, 0.7)'
+                ];
+                heart.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // 更新计时器
+        function updateTimer() {
+            const startDate = new Date('2024-08-01T00:00:00');
+            const now = new Date();
+            const diff = now - startDate;
+            
+            // 计算年、天、时、分、秒
+            const seconds = Math.floor(diff / 1000) % 60;
+            const minutes = Math.floor(diff / (1000 * 60)) % 60;
+            const hours = Math.floor(diff / (1000 * 60 * 60)) % 24;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24)) % 365;
+            const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365));
+            
+            // 更新显示
+            document.getElementById('years').textContent = years;
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+        
+        // 初始化
+        window.onload = function() {
+            createHearts();
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        };
+    </script>
+</body>
+</html>
